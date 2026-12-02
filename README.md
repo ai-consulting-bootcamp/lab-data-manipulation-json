@@ -1,4 +1,4 @@
-# Data Manipulation + JSON Handling
+# sklearn Model Training + Evaluation
 
 This repository contains everything you need for this lab.
 

@@ -1,4 +1,4 @@
-# Data Manipulation + JSON Handling
+# sklearn Model Training + Evaluation
 
 > **How you'll submit this lab**
 >
@@ -7,103 +7,81 @@
 > leave feedback directly on the PR. See `README.md` for the full workflow.
 
 **Scenario**  
-You're working as a data analyst for a maritime safety research organization. Your team has been given access to the famous Titanic passenger dataset to analyze survival patterns. Your task is to clean the data, perform statistical analysis, engineer new features that might predict survival, and export the processed data to JSON format for use in other systems.
+You're working as a machine learning intern at consulting company. Your team is developing predictive models to help with early disease detection. In Part 1, you'll work with a guided exercise using the breast cancer dataset to learn the fundamentals of machine learning with sklearn. In Part 2, you'll apply these skills independently to predict customer churn for a telecommunications company.
 
 **Learning Objectives**
-- [ ] Download and import CSV data from a public source
-- [ ] Calculate descriptive statistics (mean, median, standard deviation) for numeric columns
-- [ ] Identify and count missing values in the dataset
-- [ ] Perform feature engineering by creating new variables from existing ones
-- [ ] Analyze how engineered features differentiate between groups (survived vs. not survived)
-- [ ] Export data to JSON format using Python classes
-- [ ] Validate JSON output structure and content
+- [ ] Load and explore datasets using sklearn
+- [ ] Split data into training and testing sets
+- [ ] Train a K-Nearest Neighbors (KNN) classifier
+- [ ] Evaluate model performance using accuracy, precision, recall, and confusion matrix
+- [ ] Apply machine learning workflow to a new problem (customer churn)
+- [ ] Interpret model results and make recommendations
 
-**Estimated Time:** 120-150 minutes
+**Estimated Time:** 150-180 minutes (Part 1: 60-75 min, Part 2: 90-105 min)
 
 **Prerequisites:**
-- [ ] Basic understanding of Python syntax
-- [ ] Familiarity with pandas library
-- [ ] Knowledge of dictionaries and data structures
-- [ ] Understanding of basic statistics (mean, median, standard deviation)
+- [ ] Basic understanding of Python and pandas
+- [ ] Familiarity with data manipulation (from previous lab)
+- [ ] Understanding of basic machine learning concepts
+- [ ] Knowledge of train/test split concept
 
 ---
 
 ## Core path
 
-1. Load the dataset.
-2. Inspect columns, types, and missing values.
-3. Calculate summary statistics.
-4. Create and compare engineered features.
-5. Export the result as JSON.
-6. Load the JSON and validate the result.
+1. Load and inspect the dataset.
+2. Separate features and target.
+3. Split the data into training and test sets.
+4. Train the KNN model.
+5. Measure predictions with at least two metrics.
+6. Compare several values of `k`.
+7. Repeat the process with the customer churn dataset.
 
 > **Work requirement:** The tips provide guidance and partial templates. They do not provide the complete solution. You must write, run, test, and explain your own code.
 
 ## Introduction
 
-Welcome to the Data Manipulation and JSON Handling lab! In this exercise, you'll work with real-world data from the Titanic disaster to practice essential data analysis skills. This lab will help you understand how to:
+Welcome to the sklearn Model Training and Evaluation lab! This lab is divided into two parts:
+
+**Part 1 (Guided):** You'll work through a complete machine learning workflow step-by-step with detailed code and explanations. We'll use the breast cancer dataset to predict whether a tumor is malignant (cancerous) or benign (non-cancerous).
+
+**Part 2 (Unguided):** You'll apply what you learned to predict customer churn for a telecommunications company. You'll receive the dataset and a list of steps to follow, but you'll write the code yourself.
 
 **What you'll build:**
-- A data analysis script that processes the Titanic dataset
-- Feature engineering functions that create new predictive variables
-- A class-based system to structure and export data to JSON
-- Statistical analysis comparing survival groups
+- A KNN classifier for breast cancer prediction
+- A customer churn prediction model
+- Understanding of the complete ML workflow: load → explore → split → train → evaluate
 
 **Why this matters:**
-Data manipulation and feature engineering are fundamental skills in AI and machine learning. Most real-world datasets require cleaning, transformation, and the creation of new features before they can be used effectively. JSON is a universal data format used in APIs, web applications, and data pipelines.
+Machine learning is at the heart of AI applications. Understanding how to train and evaluate models is essential for any AI practitioner. The sklearn library is one of the most widely used tools in the industry, making it crucial to master.
 
 **Success criteria:**
-- [ ] Successfully download and import the Titanic dataset
-- [ ] Calculate all required statistics correctly
-- [ ] Identify missing values accurately
-- [ ] Create at least 2 engineered features
-- [ ] Export data to JSON using classes
-- [ ] Validate JSON structure and content
+- [ ] Successfully train a KNN model on the breast cancer dataset
+- [ ] Achieve reasonable accuracy (>90%) on the test set
+- [ ] Understand and interpret evaluation metrics
+- [ ] Independently build a churn prediction model
+- [ ] Compare model performance and draw conclusions
 
 ---
 
-## Background Story
+## Part 1: Guided Exercise - Breast Cancer Prediction
 
-The RMS Titanic was a British passenger liner that sank in the North Atlantic Ocean in 1912 after striking an iceberg. The disaster resulted in the deaths of over 1,500 passengers and crew. The dataset contains information about 891 passengers, including whether they survived or not.
+### Background
 
-Your research team wants to understand:
-- What statistical patterns exist in the data?
-- Can we create new features that better predict survival?
-- How can we structure this data for use in other systems?
+The breast cancer dataset contains measurements of cell nuclei from breast mass samples. Each sample has 30 features (like radius, texture, perimeter, etc.) and a target label indicating whether the tumor is malignant (1) or benign (0).
+
+Your task is to build a model that can predict whether a new tumor sample is malignant or benign based on these measurements. You should start a new notebook and copy the code templates provided in each step. You are encouraged to run the code and experiment with it and are allowed to change the parameters to see how it affects the results. After each step, write your conclusions and observations.
 
 ---
 
-## Step-by-Step Instructions
+### Step 1: Setting Up and Loading Data
 
-### Step 1: Setting Up the Project
-
-**Objective:** Create your project structure and download the dataset.
+**Objective:** Import necessary libraries and load the breast cancer dataset.
 
 **What to do:**
-1. Create a new Python file named `titanic_analysis.ipynb` or `titanic_analysis.py`
-2. Create a folder named `data` in the same directory as your script
-3. Download the Titanic dataset from Kaggle
-
-**Dataset Download:**
-The Titanic dataset is available on Kaggle. You can download it from:
-- **Direct Link:** [Titanic Dataset on Kaggle](https://www.kaggle.com/c/titanic/data)
-- **Alternative:** If you don't have Kaggle access, you can use this direct download link: [Titanic train.csv](https://raw.githubusercontent.com/datasciencedojo/datasets/master/titanic.csv)
-
-**Instructions:**
-1. Download the `train.csv` file
-2. Save it in your `data` folder as `titanic.csv`
-3. Make sure your file structure looks like this:
-<details>
-<summary>Show code for this step (code)</summary>
-
-```
-your-project/
-├── titanic_analysis.py
-└── data/
-    └── titanic.csv
-```
-
-</details>
+1. Import sklearn, pandas, numpy, and matplotlib
+2. Load the breast cancer dataset
+3. Explore the dataset structure
 
 **Code template:**
 <details>
@@ -111,364 +89,487 @@ your-project/
 
 ```python
 """
-Titanic Data Analysis and JSON Export
+Breast Cancer Prediction with KNN
 Author: [Your Name]
-Description: Analyze Titanic passenger data, engineer features, and export to JSON
+Description: Predict whether a breast tumor is malignant or benign using KNN
 """
 
-import pandas as pd
 import numpy as np
-import json
-from datetime import datetime
-from pathlib import Path
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import accuracy_score, precision_score, recall_score, confusion_matrix, classification_report
 
-# Set up paths
-DATA_DIR = Path("data")
-CSV_FILE = DATA_DIR / "titanic.csv"
-JSON_FILE = DATA_DIR / "titanic_data.json"
+# Load the breast cancer dataset
+print("Loading breast cancer dataset...")
+cancer_data = load_breast_cancer()
 
-# Create data directory if it doesn't exist
-DATA_DIR.mkdir(exist_ok=True)
+# The dataset is a Bunch object with 'data', 'target', 'feature_names', etc.
+print(f"\nDataset type: {type(cancer_data)}")
+print(f"Number of samples: {len(cancer_data.data)}")
+print(f"Number of features: {len(cancer_data.feature_names)}")
+print(f"Target classes: {cancer_data.target_names}")
 
-print("Project setup complete!")
-print(f"Data directory: {DATA_DIR}")
-print(f"CSV file location: {CSV_FILE}")
+# Convert to DataFrame for easier manipulation
+df = pd.DataFrame(cancer_data.data, columns=cancer_data.feature_names)
+df['target'] = cancer_data.target
+
+print("\nFirst few rows:")
+print(df.head())
+
+print("\nDataset info:")
+print(df.info())
+
+print("\nTarget distribution:")
+print(df['target'].value_counts())
+print(f"Malignant (1): {(df['target'] == 1).sum()}")
+print(f"Benign (0): {(df['target'] == 0).sum()}")
 ```
 
 </details>
 
 Tip: if you are not using the NumPy library, this code will need to be adapted.
 
-**Expected outcome:** You should have a project structure with the data folder and your Python script ready.
+**Expected outcome:** You should see 569 samples, 30 features, and a roughly balanced dataset (around 357 benign, 212 malignant).
 
-**Checkpoint:** Run your script to verify the setup works. It should print the directory paths without errors.
-
----
-
-### Step 2: Importing and Exploring the Data
-
-**Objective:** Load the CSV file into a pandas DataFrame and get an initial understanding of the data.
-
-**What to do:**
-1. Use pandas to read the CSV file
-2. Display basic information about the dataset
-3. View the first few rows
-
-**Code template for verification:**
-<details>
-<summary>Show code for this step (python)</summary>
-
-```python
-    print(f"Dataset loaded successfully! Shape: {df.shape}")
-    print(f"\nColumns: {list(df.columns)}")
-    print(f"\nFirst few rows:")
-    print(df.head())
-```
-
-</details>
----
-
-### Step 3: Calculating Descriptive Statistics
-
-**Objective:** Calculate mean, median, and standard deviation for numeric columns.
-
-**What to do:**
-1. Identify all numeric columns in the dataset
-2. Calculate mean, median, and standard deviation for each numeric column
-3. Display the results in a clear format
-
-**Code template:**
-<details>
-<summary>Show code for this step (code)</summary>
-
-```
-
-
-# Select numeric columns only
-numeric_columns = 'your code here'
-# Calculate statistics (.mean, median, std)
-
-```
-
-</details>
-
-**Expected outcome:** You should see mean, median, and standard deviation calculated for columns like Age, Fare, SibSp, Parch, etc.
-
-**Checkpoint:** Verify that your statistics make sense. For example, Age should have a mean around 29-30, and Fare should have a mean around 32.
+**Checkpoint:** Verify that your dataset loads correctly and you can see the feature names and target distribution.
 
 ---
 
-### Step 4: Identifying Missing Values
+### Step 2: Data Exploration
 
-**Objective:** Count and analyze missing values in the dataset.
+**Objective:** Understand the data better through basic statistics and visualization.
 
 **What to do:**
-1. Count missing values for each column
-2. Calculate the percentage of missing values
-3. Identify which columns have the most missing data
+1. Calculate basic statistics for the features
+2. Check for missing values
+3. Visualize the distribution of a few key features
 
 **Code template:**
 <details>
 <summary>Show code for this step (python)</summary>
 
 ```python
-# Count missing values
+# Basic statistics
 print("\n" + "="*50)
-print("MISSING VALUES ANALYSIS")
+print("BASIC STATISTICS")
+print("="*50)
+print(df.describe())
+
+# Check for missing values
+print("\n" + "="*50)
+print("MISSING VALUES")
+print("="*50)
+missing = df.isnull().sum()
+if missing.sum() == 0:
+    print("✓ No missing values found!")
+else:
+    print(missing[missing > 0])
+
+# Visualize feature distributions (select a few key features)
+print("\n" + "="*50)
+print("FEATURE DISTRIBUTIONS")
 print("="*50)
 
-missing_data = {}
+# Select a few representative features to visualize
+key_features = ['mean radius', 'mean texture', 'mean perimeter', 'mean area']
 
-for col in df.columns:
-    missing_count = 'your code here'
-    missing_percent = (missing_count / len(df)) * 100
-    
+fig, axes = plt.subplots(2, 2, figsize=(12, 10))
+axes = axes.ravel()
+
+for idx, feature in enumerate(key_features):
+    axes[idx].hist(df[df['target'] == 0][feature], alpha=0.5, label='Benign', bins=30)
+    axes[idx].hist(df[df['target'] == 1][feature], alpha=0.5, label='Malignant', bins=30)
+    axes[idx].set_xlabel(feature)
+    axes[idx].set_ylabel('Frequency')
+    axes[idx].set_title(f'Distribution of {feature}')
+    axes[idx].legend()
+
+plt.tight_layout()
+plt.savefig('feature_distributions.png', dpi=150, bbox_inches='tight')
+print("Saved visualization to 'feature_distributions.png'")
+plt.show()
 ```
 
 </details>
 
-**Expected outcome:** You should identify that Age has missing values (around 177 missing, around 20%), Cabin has many missing values (around 77%), and Embarked has a few missing values (around 0.2%).
+**Expected outcome:** You should see that malignant tumors tend to have larger values for features like radius, perimeter, and area compared to benign tumors.
 
-**Checkpoint:** Verify that your missing value counts match the expected values. Age should have approximately 177 missing values.
+**Checkpoint:** Verify that you can see the statistical summary and the visualization shows clear differences between benign and malignant samples.
 
 ---
 
-### Step 5: Feature Engineering
+### Step 3: Splitting the Data
 
-**Objective:** Create new features that might help differentiate between survivors and non-survivors.
+**Objective:** Split the data into training and testing sets.
 
 **What to do:**
-1. Create a "FamilySize" feature (SibSp + Parch + 1)
-2. Create an "IsAlone" feature (FamilySize == 1)
-3. Create an "AgeGroup" feature (categorize age into groups)
-4. Analyze how these features differ between survivors and non-survivors
+1. Separate features (X) from target (y)
+2. Split into training (80%) and testing (20%) sets
+3. Verify the split
 
 **Code template:**
 <details>
 <summary>Show code for this step (python)</summary>
 
 ```python
-# Create a copy of the dataframe for feature engineering
-df_features = df.copy()
+# Separate features and target
+X = df.drop('target', axis=1)  # All columns except 'target'
+y = df['target']  # Target column
 
-# Feature 1: Family Size
-df_features['FamilySize'] = 'your code here'
-print(df_features[['SibSp', 'Parch', 'FamilySize']].head(10))
+print(f"Features shape: {X.shape}")
+print(f"Target shape: {y.shape}")
 
-# Feature 2: Is Alone
-df_features['IsAlone'] = 'your code here'
-print(df_features[['FamilySize', 'IsAlone']].head(10))
+# Split into training and testing sets
+# random_state ensures reproducibility
+# stratify=y ensures both sets have similar class distribution
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, 
+    test_size=0.2, 
+    random_state=42, 
+    stratify=y
+)
 
-# Feature 3: Age Groups
-def categorize_age(age):
-    """Categorize age into groups"""
-    if pd.isna(age):
-        return 'Unknown'
-    elif age < 18:
-        return 'name your category'
-    elif age < 30:
-        return 'name your category'
-    elif age < 50:
-        return 'name your category'
-    else:
-        return 'name your category'
-
-df_features['AgeGroup'] = 'your code here'
-print(df_features[['Age', 'AgeGroup']].head(10))
-
-# Analyze feature differences between survivors and non-survivors
 print("\n" + "="*50)
-print("FEATURE ANALYSIS: SURVIVED vs NOT SURVIVED")
+print("DATA SPLIT")
+print("="*50)
+print(f"Training set size: {X_train.shape[0]} samples")
+print(f"Test set size: {X_test.shape[0]} samples")
+print(f"Training features: {X_train.shape[1]}")
+print(f"Test features: {X_test.shape[1]}")
+
+# Verify class distribution in both sets
+print("\nTraining set target distribution:")
+print(y_train.value_counts())
+print(f"  Benign (0): {(y_train == 0).sum()} ({(y_train == 0).mean()*100:.1f}%)")
+print(f"  Malignant (1): {(y_train == 1).sum()} ({(y_train == 1).mean()*100:.1f}%)")
+
+print("\nTest set target distribution:")
+print(y_test.value_counts())
+print(f"  Benign (0): {(y_test == 0).sum()} ({(y_test == 0).mean()*100:.1f}%)")
+print(f"  Malignant (1): {(y_test == 1).sum()} ({(y_test == 1).mean()*100:.1f}%)")
+```
+
+</details>
+
+**Expected outcome:** You should have approximately 455 training samples and 114 test samples, with similar class distributions in both sets.
+
+**Checkpoint:** Verify that your train/test split maintains similar proportions of benign and malignant cases in both sets.
+
+---
+
+### Step 4: Training the KNN Model
+
+**Objective:** Train a K-Nearest Neighbors classifier.
+
+**What to do:**
+1. Create a KNN classifier instance
+2. Train it on the training data
+3. Understand what KNN does
+
+**Code template:**
+<details>
+<summary>Show code for this step (python)</summary>
+
+```python
+# Create KNN classifier
+# n_neighbors=5 means the model will look at the 5 nearest neighbors to make a prediction
+
+knn = KNeighborsClassifier(n_neighbors=5)
+knn.fit(X_train, y_train)
+
+print("KNN classifier trained successfully!")
+print(f"Number of neighbors (k): {knn.n_neighbors}")
+
+```
+
+</details>
+
+**Explanation:**
+KNN (K-Nearest Neighbors) is a simple but effective classification algorithm. When making a prediction for a new sample, it:
+1. Finds the K nearest training samples (based on feature similarity)
+2. Looks at the labels of those K neighbors
+3. Predicts the most common label among those neighbors
+
+**Expected outcome:** Your model should train without errors.
+
+**Checkpoint:** Verify that the model trains successfully and you understand how KNN works conceptually.
+
+---
+
+### Step 5: Making Predictions
+
+**Objective:** Use the trained model to make predictions on the test set.
+
+**What to do:**
+1. Make predictions on the test set
+2. Compare predictions with actual values
+3. Look at a few examples
+
+**Code template:**
+<details>
+<summary>Show code for this step (python)</summary>
+
+```python
+y_train_pred = knn.predict(X_train)
+y_test_pred = knn.predict(X_test)
+
+print(f"\nTraining predictions: {len(y_train_pred)}")
+print(f"Test predictions: {len(y_test_pred)}")
+
+```
+
+</details>
+
+**Expected outcome:** You should see predictions for each test sample, and most should be correct.
+
+**Checkpoint:** Verify that predictions are being made and you can see how they compare to actual values.
+
+---
+
+### Step 6: Evaluating Model Performance
+
+**Objective:** Calculate and interpret various evaluation metrics.
+
+**What to do:**
+1. Calculate accuracy, precision, and recall
+2. Create a confusion matrix
+3. Generate a classification report
+4. Interpret the results
+
+**Code template:**
+<details>
+<summary>Show code for this step (python)</summary>
+
+```python
+
+# Calculate metrics
+train_accuracy = accuracy_score(y_train, y_train_pred)
+test_accuracy = accuracy_score(y_test, y_test_pred)
+test_precision = precision_score(y_test, y_test_pred)
+test_recall = recall_score(y_test, y_test_pred)
+test_confusion = confusion_matrix(y_test, y_test_pred)
+
+print("=== Model Performance ===")
+print(f"\nTraining Accuracy: {train_accuracy:.4f} ({train_accuracy*100:.2f}%)")
+print(f"Test Accuracy: {test_accuracy:.4f} ({test_accuracy*100:.2f}%)")
+print(f"\nTest Precision: {test_precision:.4f}")
+print(f"Test Recall: {test_recall:.4f}")
+
+print("\n=== Confusion Matrix ===")
+print("                Predicted")
+print("              Benign  Malignant")
+print(f"Actual Benign    {test_confusion[0,0]:4d}      {test_confusion[0,1]:4d}")
+print(f"      Malignant  {test_confusion[1,0]:4d}      {test_confusion[1,1]:4d}")
+
+print("\n=== Classification Report ===")
+print(classification_report(y_test, y_test_pred, target_names=cancer_data.target_names))
+
+```
+
+</details>
+
+**Expected outcome:** You should achieve accuracy around 90-95%. The confusion matrix shows where the model makes mistakes.
+
+**Checkpoint:** Verify that all metrics are calculated correctly and you understand what each metric means:
+- **Accuracy:** Overall percentage of correct predictions
+- **Precision:** When we predict malignant, how often are we right?
+- **Recall:** Of all malignant cases, how many did we catch?
+
+---
+
+### Step 7: Experimenting with Different K Values
+
+**Objective:** Understand how the number of neighbors (K) affects model performance.
+
+**What to do:**
+1. Try different values of K (1, 3, 5, 7, 9, 11)
+2. Train models with each K value
+3. Compare their performance
+4. Choose the best K
+
+**Code template:**
+<details>
+<summary>Show code for this step (python)</summary>
+
+```python
+# Experiment with different K values
+print("\n" + "="*50)
+print("EXPERIMENTING WITH DIFFERENT K VALUES")
 print("="*50)
 
-# Here is an example to get you started:
-print("\nFamily Size by Survival:")
-family_survival = df_features.groupby('Survived')['FamilySize'].agg(['mean', 'median', 'std'])
-print(family_survival)
+k_values = [1, 3, 5, 7, 9, 11]
+results = []
 
-# Statistical test: Do these features help differentiate?
-print("\n" + "="*50)
-print("FEATURE DIFFERENTIATION ANALYSIS")
-print("="*50)
+for k in k_values:
+    # Create and train model
+    knn_temp = KNeighborsClassifier(n_neighbors=k)
+    knn_temp.fit(X_train, y_train)
+    
+    # Make predictions
+    y_pred_temp = knn_temp.predict(X_test)
+    
+    # Calculate accuracy
+    acc = accuracy_score(y_test, y_pred_temp)
+    prec = precision_score(y_test, y_pred_temp)
+    rec = recall_score(y_test, y_pred_temp)
+    
+    results.append({
+        'K': k,
+        'Accuracy': acc,
+        'Precision': prec,
+        'Recall': rec
+    })
+    
+    print(f"K={k:2d}: Accuracy={acc:.4f}, Precision={prec:.4f}, Recall={rec:.4f}")
 
-survived = df_features[df_features['Survived'] == 1]
-not_survived = df_features[df_features['Survived'] == 0]
+# Find best K
+results_df = pd.DataFrame(results)
+best_k = results_df.loc[results_df['Accuracy'].idxmax(), 'K']
+print(f"\nBest K value: {best_k} (Accuracy: {results_df['Accuracy'].max():.4f})")
 
-print("\nFamily Size:")
-print(f"  Survived mean: {survived['FamilySize'].mean():.2f}")
-print(f"  Not Survived mean: {not_survived['FamilySize'].mean():.2f}")
-print(f"  Difference: {abs(survived['FamilySize'].mean() - not_survived['FamilySize'].mean()):.2f}")
+# Visualize results
+plt.figure(figsize=(10, 6))
+plt.plot(results_df['K'], results_df['Accuracy'], marker='o', label='Accuracy')
+plt.plot(results_df['K'], results_df['Precision'], marker='s', label='Precision')
+plt.plot(results_df['K'], results_df['Recall'], marker='^', label='Recall')
+plt.xlabel('K (Number of Neighbors)')
+plt.ylabel('Score')
+plt.title('KNN Performance vs K Value')
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.savefig('knn_k_comparison.png', dpi=150, bbox_inches='tight')
+print("\nSaved visualization to 'knn_k_comparison.png'")
+plt.show()
 ```
 
 </details>
 
-**Checkpoint:** Verify that your engineered features are created correctly and show meaningful differences between survival groups. Can you think about any other new feature? What insights do these features provide?
+**Expected outcome:** You should see that different K values give different performance. Usually, K=5 or K=7 works well, but it depends on the data.
+
+**Checkpoint:** Verify that you can see how K affects performance and understand why.
 
 ---
 
-### Step 6: Creating a Data Export Class
+## Part 2: Unguided Exercise - Customer Churn Prediction
 
-**Objective:** Create a Python class to structure and export data to JSON format.
+### Background
 
-**What to do:**
-1. Create a class that encapsulates the data processing logic. We will structure two different classes: one for Passenger and  another TitanicDataset
-2. Include the information we used to calculate statistics, identify missing values, and engineering features that you have previously done.
-3. Add a method to export everything to JSON
+Now it's your turn! You'll work independently to predict customer churn for a telecommunications company. Customer churn is when customers stop using a company's services. Predicting churn helps companies take proactive measures to retain customers.
 
-Tip: It is good practice to encapsulate related functionality within a class and to take your time to structure it well. It will make your code cleaner and easier to maintain on the long run. If you want to take this one step further, you can also add new methods inside TitanicDataset for handling statistics, missing values, and feature engineering.
+**Dataset:** Telco Customer Churn Dataset
+- **Source:** [Kaggle - Telco Customer Churn](https://www.kaggle.com/datasets/blastchar/telco-customer-churn)
+- **Alternative Download:** The dataset is also available on various data science platforms
 
-**Code template:**
-
-<details>
-<summary>Show code for this step (python)</summary>
-
-```python
-# Step 3: Create Classes for JSON Export
-
-class Passenger:
-    """
-    Represents a passenger with all their information.
-    """
-    def __init__(self, passenger_id, name, age, sex, survived, pclass, 
-                 fare, embarked=None, family_size=None, is_alone=None, title=None):
-        # TODO: Initialize all passenger attributes
-        # Tip: Use pd.notna() to check if a value is not null/NaN
-        # Tip: Convert to appropriate types (int, float, str)
-        # Example for passenger_id:
-        self.passenger_id = int(passenger_id) if pd.notna(passenger_id) else None
-        
-        # TODO: Complete initialization for remaining attributes
-        # Remember to handle None/NaN values appropriately
-        pass
-    
-    def to_dict(self):
-        """Convert passenger to dictionary for JSON serialization."""
-        # TODO: Return a dictionary with all passenger attributes
-        # Tip: Dictionary keys should match the attribute names
-        return {
-            'passenger_id': self.passenger_id,
-            # TODO: Add all other attributes here
-        }
-
-class TitanicDataset:
-    """
-    Represents the entire Titanic dataset with methods for JSON export.
-    """
-    def __init__(self, dataframe):
-        self.dataframe = dataframe
-        self.passengers = []  # Will store Passenger objects
-        self._create_passengers()
-    
-    def _create_passengers(self):
-        """Create Passenger objects from dataframe."""
-        # TODO: Iterate through dataframe rows and create Passenger objects
-        # Tip: Use self.dataframe.iterrows() to loop through rows
-        # Tip: Use row.get('ColumnName', default_value) to safely get values
-        for idx, row in self.dataframe.iterrows():
-            # TODO: Create a Passenger object with data from the row
-            # Example of getting PassengerId:
-            # passenger_id = row.get('PassengerId', idx)
-            
-            # TODO: Create the Passenger object and append to self.passengers
-            pass
-    
-    def to_json(self, filename='titanic_data.json'):
-        """Export dataset to JSON file."""
-        # TODO: Create a dictionary with metadata and passenger data
-        data = {
-            'metadata': {
-                'dataset_name': 'Titanic Passenger Dataset',
-                'export_date': datetime.now().isoformat(),
-                # TODO: Add more metadata fields
-                # Tip: Calculate total_passengers from self.passengers
-                # Tip: Calculate survival_rate using self.dataframe['Survived'].mean()
-            },
-            'passengers': []  # TODO: Convert all passenger objects to dictionaries
-            # Tip: Use list comprehension with p.to_dict() for each passenger
-        }
-        
-        # TODO: Write the data to a JSON file
-        # Tip: Use json.dump() with indent=2 for readable formatting
-        
-        print(f"Data exported to {filename}")
-        return data
-    
-    def get_summary_stats(self):
-        """Get summary statistics."""
-        # TODO: Calculate and return summary statistics
-        # Tip: Use list comprehensions to filter and calculate
-        # Example for counting survived passengers:
-        # survived_count = sum(1 for p in self.passengers if p.survived == 1)
-        
-        return {
-            'total_passengers': None,  # TODO: Calculate total passengers
-            'survived': None,  # TODO: Count passengers who survived
-            'did_not_survive': None,  # TODO: Count passengers who didn't survive
-            # TODO: Add more statistics (average_age, average_fare)
-            # Tip: Remember to handle None values when calculating averages
-        }
-
-# TODO: Create dataset object and export
-# Check if df_engineered exists and is not empty
-if 'df_engineered' in locals() and not df_engineered.empty:
-    # TODO: Create a TitanicDataset object
-    # dataset = TitanicDataset(...)
-    
-    # TODO: Print basic information about the dataset
-    
-    # TODO: Get and display summary statistics
-    # Tip: Call get_summary_stats() and iterate through the results
-    
-    # TODO: Export to JSON (optional - uncomment when ready)
-    # dataset.to_json('titanic_data.json')
-    
-    pass  # Remove this when you add your code
-```
-
-</details>
-
-**Expected outcome:** You should have a complete class that processes the data and exports it to JSON format.
-
-**Checkpoint:** Run your script and verify that:
-1. The class loads data correctly
-2. Statistics are calculated
-3. Missing values are analyzed
-4. Features are engineered
-5. JSON file is created successfully
-6. JSON validation passes
+**Dataset Description:**
+- Contains information about 7,043 customers
+- Features include: customer demographics, services subscribed, account information
+- Target: Whether the customer churned (Yes/No)
 
 ---
 
-### Step 7: Testing and Validation
+### Your Task
 
-**Objective:** Verify that your JSON export is correct and complete.
+Follow these steps to build a churn prediction model. **You will write the code yourself** - use Part 1 as a reference, but implement everything independently.
 
-**What to do:**
-1. Load the JSON file and inspect its structure
-2. Verify that all data is present
-3. Check that the JSON is valid and can be parsed
+#### Step 1: Load and Explore the Data
+- Download the Telco Customer Churn dataset
+- Load it into a pandas DataFrame
+- Explore the dataset: shape, columns, data types, missing values
+- Check the target distribution (how many churned vs. didn't churn)
+- Visualize some key features
 
-**Code template:**
-<details>
-<summary>Show code for this step (python)</summary>
+#### Step 2: Data Preprocessing
+- Handle missing values (if any)
+- Convert categorical variables to numeric (use encoding techniques)
+- Select relevant features for modeling
+- Separate features (X) from target (y)
+- Convert target to binary (0/1) if needed
 
-```python
-# Additional validation: Load and inspect JSON
-with open(JSON_FILE, 'r', encoding='utf-8') as f:
-    json_data = json.load(f)
+#### Step 3: Split the Data
+- Split into training (80%) and testing (20%) sets
+- Use `stratify` to maintain class distribution
+- Set `random_state=42` for reproducibility
 
-# Print summary of JSON data and verify content
-```
+#### Step 4: Train a KNN Model
+- Create a KNN classifier
+- Start with `n_neighbors=5`
+- Train the model on the training data
 
-</details>
+#### Step 5: Make Predictions and Evaluate
+- Make predictions on the test set
+- Calculate accuracy, precision, and recall
+- Create a confusion matrix
+- Generate a classification report
+- Interpret the results
 
-**Expected outcome:** You should see the JSON file loaded successfully with all expected data structures.
+#### Step 6: Experiment and Improve
+- Try different K values (1, 3, 5, 7, 9, 11, 15)
+- Compare their performance
+- Choose the best K value
+- Document your findings
 
-**Checkpoint:** Verify that your JSON file:
-- Can be loaded without errors
-- Contains all expected keys
-- Has the correct number of passenger records
-- Includes all statistics and missing value information
+#### Step 7: Analysis and Recommendations
+- What is the model's accuracy?
+- What features seem most important? (You can explore this by looking at feature distributions)
+- What would you recommend to the company based on your model?
+- What are the limitations of your model?
+
+---
+
+### Hints and Tips
+
+1. **Data Loading:** The dataset is a CSV file. Use `pd.read_csv()` to load it.
+
+2. **Categorical Encoding:** The dataset has categorical columns (like 'gender', 'Partner', 'InternetService', etc.). You'll need to convert these to numbers. Options:
+   - Use `pd.get_dummies()` for one-hot encoding
+   - Use `LabelEncoder` from sklearn
+   - Manual mapping for binary categories
+
+3. **Target Variable:** The 'Churn' column likely contains 'Yes'/'No' or similar. Convert to 0/1.
+
+4. **Feature Selection:** Not all columns may be useful. Consider:
+   - Dropping customer ID (if present)
+   - Dropping columns with too many missing values
+   - Keeping numeric and encoded categorical features
+
+5. **Handling Missing Values:** Check for missing values. Common approaches:
+   - Drop rows with missing values
+   - Fill with median/mean for numeric
+   - Fill with mode for categorical
+
+6. **Evaluation Focus:** For churn prediction:
+   - **Recall** is often important (catching churners)
+   - **Precision** helps avoid false alarms
+   - Balance depends on business needs
+
+---
+
+### Expected Deliverables
+
+Create a Python script `churn_prediction.py` that includes:
+
+1. **Data Loading and Exploration**
+   - Code to load the dataset
+   - Summary statistics and visualizations
+   - Documentation of findings
+
+2. **Data Preprocessing**
+   - Code to handle missing values
+   - Code to encode categorical variables
+   - Feature selection
+
+3. **Model Training and Evaluation**
+   - Code to train KNN model
+   - Code to evaluate performance
+   - Results with different K values
+
+4. **Analysis and Conclusions**
+   - Written summary of findings
+   - Model performance metrics
+   - Business recommendations
 
 ---
 
@@ -483,23 +584,30 @@ Submit one `lab_proof.md` with the code or workflow export, one run or query wit
 
 **Common issues and solutions:**
 
-**Issue 1: "FileNotFoundError: data/titanic.csv"**
-- **Solution:** Make sure you've downloaded the CSV file and placed it in the `data` folder. Check that the file path is correct and the file exists.
+**Issue 1: "ValueError: Input contains NaN"**
+- **Solution:** Handle missing values before training. Use `df.dropna()` or `df.fillna()` methods.
 
-**Issue 2: "ModuleNotFoundError: No module named 'pandas'"**
-- **Solution:** Install pandas using `pip install pandas` or `pip install pandas numpy` if you also need numpy.
+**Issue 2: "ValueError: Unknown label type: 'object'"**
+- **Solution:** Your target variable is still a string. Convert it to numeric using encoding or mapping.
 
-**Issue 3: "JSON serialization error"**
-- **Solution:** Make sure you're converting numpy types to native Python types (use `float()`, `int()`, etc.). The `json.dump()` function cannot serialize numpy types directly.
+**Issue 3: "TypeError: '<' not supported between instances of 'str' and 'float'"**
+- **Solution:** Some columns are strings but should be numeric. Check data types with `df.dtypes` and convert as needed.
 
-**Issue 4: "Statistics showing NaN values"**
-- **Solution:** This is normal for columns with missing values. You can use `df[col].mean(skipna=True)` to handle NaN values, or fill them first.
+**Issue 4: "Low accuracy on churn prediction"**
+- **Solution:** 
+  - Try different K values
+  - Check if you need to scale features (KNN is sensitive to scale)
+  - Review feature selection - maybe some features aren't useful
+  - Check class imbalance - if most customers don't churn, accuracy might be misleading
 
-**Issue 5: "Feature engineering not showing differences"**
-- **Solution:** Make sure you're comparing the right groups. Use `df[df['Survived'] == 1]` for survivors and `df[df['Survived'] == 0]` for non-survivors.
+**Issue 5: "Confusion about encoding categorical variables"**
+- **Solution:** For binary categories (Yes/No), use simple mapping: `df['column'] = df['column'].map({'Yes': 1, 'No': 0})`. For multiple categories, use `pd.get_dummies()`.
 
-**Issue 6: "JSON file too large or unreadable"**
-- **Solution:** Consider exporting only a subset of columns or passengers if the file is too large. You can use `df.head(100).to_dict('records')` to export just the first 100 rows for testing.
+**Issue 6: "Model performs poorly"**
+- **Solution:** 
+  - KNN works better with scaled features. Try using `StandardScaler` from sklearn
+  - Experiment with different K values
+  - Consider feature engineering (create new features from existing ones)
 
 ---
 
@@ -507,65 +615,79 @@ Submit one `lab_proof.md` with the code or workflow export, one run or query wit
 
 If you finish early, try these additional challenges:
 
-### Challenge 1: Additional Feature Engineering
-Create more sophisticated features:
-- **Title Extraction:** Extract titles (Mr., Mrs., Miss, etc.) from the Name column
-- **Fare per Person:** Calculate fare divided by family size
-- **Cabin Deck:** Extract deck letter from Cabin (A, B, C, etc.) if available
-- Analyze which of these new features best differentiates survivors
+### Challenge 1: Feature Scaling
+KNN is sensitive to the scale of features. Implement feature scaling:
+- Use `StandardScaler` from `sklearn.preprocessing`
+- Scale both training and test sets
+- Compare performance before and after scaling
+- Document the improvement
 
-### Challenge 2: Advanced Statistics
-Calculate additional statistics:
-- **Quartiles:** Calculate Q1, Q2 (median), Q3 for numeric columns
-- **Skewness and Kurtosis:** Measure data distribution shape
-- **Correlation Matrix:** Find correlations between numeric features and survival
+### Challenge 2: Feature Importance Analysis
+Analyze which features are most important:
+- Try removing features one by one and see how it affects performance
+- Use correlation analysis to find features most related to churn
+- Create visualizations showing feature importance
 
-### Challenge 3: Data Visualization
-Create visualizations to explore your features:
-- Bar charts comparing survival rates by age group
-- Histograms showing family size distribution for survivors vs. non-survivors
-- Box plots comparing fare distributions
+### Challenge 3: Other Algorithms
+Try other sklearn classifiers:
+- `LogisticRegression`
+- `RandomForestClassifier`
+- `SVC` (Support Vector Classifier)
+- Compare their performance with KNN
 
-### Challenge 4: JSON Schema Validation
-Create a JSON schema to validate your exported data structure:
-- Define expected structure using JSON Schema format
-- Validate your exported JSON against the schema
-- Add schema validation to your class
+### Challenge 4: Advanced Evaluation
+Implement additional evaluation techniques:
+- ROC curve and AUC score
+- Precision-Recall curve
+- Cross-validation for more robust evaluation
+- Learning curves to understand model behavior
+
+### Challenge 5: Business Impact Analysis
+Create a business-focused analysis:
+- Calculate the cost of false negatives (missed churners)
+- Calculate the cost of false positives (unnecessary retention efforts)
+- Find the optimal threshold for churn prediction
+- Create actionable recommendations for the business
 
 ---
 
 ## Additional Resources
 
 **Reference materials:**
-- [Pandas Documentation](https://pandas.pydata.org/docs/)
-- [Python JSON Module](https://docs.python.org/3/library/json.html)
-- [Python Classes Tutorial](https://docs.python.org/3/tutorial/classes.html)
-- [Titanic Dataset on Kaggle](https://www.kaggle.com/c/titanic/data)
+- [sklearn KNN Documentation](https://scikit-learn.org/stable/modules/generated/sklearn.neighbors.KNeighborsClassifier.html)
+- [sklearn Model Evaluation](https://scikit-learn.org/stable/modules/model_evaluation.html)
+- [Telco Customer Churn Dataset](https://www.kaggle.com/datasets/blastchar/telco-customer-churn)
+- [Understanding Confusion Matrix](https://www.dataschool.io/simple-guide-to-confusion-matrix-terminology/)
 
 **Tools and software:**
-- [JSON Validator](https://jsonlint.com/) - Validate your JSON files
-- [Pandas Cheat Sheet](https://pandas.pydata.org/Pandas_Cheat_Sheet.pdf)
-- [VS Code](https://code.visualstudio.com/) - Recommended code editor
+- [sklearn User Guide](https://scikit-learn.org/stable/user_guide.html)
+- [Pandas Documentation](https://pandas.pydata.org/docs/)
+- [Matplotlib Tutorial](https://matplotlib.org/stable/tutorials/index.html)
 
 **Further reading:**
-- [Feature Engineering Best Practices](https://www.kaggle.com/learn/feature-engineering)
-- [Data Cleaning with Pandas](https://realpython.com/python-data-cleaning-numpy-pandas/)
-- [Working with JSON in Python](https://realpython.com/python-json/)
+- [Introduction to Machine Learning](https://scikit-learn.org/stable/getting_started.html)
+- [KNN Algorithm Explained](https://www.analyticsvidhya.com/blog/2018/03/introduction-k-neighbours-algorithm-clustering/)
+- [Customer Churn Prediction Best Practices](https://www.kaggle.com/learn/customer-churn-prediction)
 
 ---
 
 ## To-Do List
 
-- [ ] Read and understand the lab requirements
-- [ ] Complete Step 1: Setting Up the Project
-- [ ] Complete Step 2: Importing and Exploring the Data
-- [ ] Complete Step 3: Calculating Descriptive Statistics
-- [ ] Complete Step 4: Identifying Missing Values
-- [ ] Complete Step 5: Feature Engineering
-- [ ] Complete Step 6: Creating a Data Export Class
-- [ ] Complete Step 7: Testing and Validation
-- [ ] Test your code with different scenarios
-- [ ] Review your code and add comments
+**Part 1 (Guided):**
+- [ ] Complete Step 1: Setting Up and Loading Data
+- [ ] Complete Step 2: Data Exploration
+- [ ] Complete Step 3: Splitting the Data
+- [ ] Complete Step 4: Training the KNN Model
+- [ ] Complete Step 5: Making Predictions
+- [ ] Complete Step 6: Evaluating Model Performance
+- [ ] Complete Step 7: Experimenting with Different K Values
+
+**Part 2 (Unguided):**
+- [ ] Download and load the Telco Customer Churn dataset
+- [ ] Explore and preprocess the data
+- [ ] Train a KNN model
+- [ ] Evaluate and compare different K values
+- [ ] Write analysis and recommendations
 - [ ] Submit your work
 
 ---
@@ -574,37 +696,37 @@ Create a JSON schema to validate your exported data structure:
 
 After completing this lab, reflect on what you've learned:
 
-1. **Data Import:** How did you handle downloading and importing external data?
-2. **Statistical Analysis:** What insights did you gain from calculating mean, median, and standard deviation?
-3. **Missing Values:** Why is it important to identify and understand missing data?
-4. **Feature Engineering:** How did creating new features help you understand the data better?
-5. **Classes:** What advantages did using a class provide over writing functions separately?
-6. **JSON Export:** Why is JSON a useful format for data exchange?
+1. **Machine Learning Workflow:** What are the essential steps in building an ML model?
+2. **Train/Test Split:** Why is it important to separate training and testing data?
+3. **KNN Algorithm:** How does KNN make predictions? What are its strengths and weaknesses?
+4. **Evaluation Metrics:** What do accuracy, precision, and recall tell you? When is each most important?
+5. **Data Preprocessing:** What challenges did you face with the churn dataset? How did you solve them?
+6. **Model Selection:** How did you choose the best K value? What factors influenced your decision?
 
 **Key takeaways:**
-- Data manipulation is a crucial first step in any data science project
-- Feature engineering can reveal patterns that aren't obvious in raw data
-- Classes help organize code and make it reusable
-- JSON is a universal format for data exchange between systems
-- Understanding your data through statistics and exploration is essential before building models
+- Machine learning follows a consistent workflow: load → explore → preprocess → split → train → evaluate
+- Evaluation metrics help you understand model performance from different perspectives
+- Data preprocessing is often the most time-consuming but crucial step
+- Experimentation and iteration are key to improving model performance
+- Understanding your data and problem domain is essential for building effective models
 
-These skills form the foundation for more advanced machine learning and AI work.
+These skills form the foundation for more advanced machine learning and AI applications.
 
 ---
 
-*Good luck with your Titanic data analysis! Remember to explore the data, ask questions, and don't hesitate to experiment with different features.*
+*Good luck with your machine learning journey! Remember to experiment, document your findings, and don't hesitate to ask questions when you get stuck.*
 
 ## Progressive tips and templates
 
 Use this section after you try the core path.
 
-### Tip 1: Inspect before you transform
+### Tip 1: Preserve the test set
 
-Print the shape, column names, data types, and missing-value counts before you create features.
+Do not use test data to choose the model or tune `k`.
 
-### Tip 2: Keep the export boundary clear
+### Tip 2: Record evidence for every experiment
 
-Pass a DataFrame into one export function. Return a JSON file path or a clear error.
+Write down the value of `k`, the metric values, and the conclusion.
 
 
 ## Learning flow and CFU
