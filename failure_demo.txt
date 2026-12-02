@@ -1,0 +1,2 @@
+Attempt 1 -> TypeError: Object of type int64 is not JSON serializable
+Attempt 2 -> {"Cabin": NaN} (Python accepts it, but NaN is NOT valid JSON)
